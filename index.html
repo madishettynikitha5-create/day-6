@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10121b" />
+    <title>Rock Paper Scissors — Hand Cam</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Hand Cam home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>HAND<span class="brand-accent">CAM</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> CAMERA-POWERED PLAY</div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">THE CLASSIC, REIMAGINED</p>
+        <h1>Rock. Paper.<br /><span>Scissors.</span></h1>
+        <p class="intro-copy">Show your move to the camera. Your hand is your controller.</p>
+      </section>
+
+      <section class="scoreboard" aria-label="Score">
+        <div class="score-side">
+          <span class="score-label">YOU</span>
+          <span class="score-value" id="player-score">0</span>
+        </div>
+        <div class="score-center">
+          <span class="score-label">FIRST TO 5</span>
+          <span class="vs">VS</span>
+        </div>
+        <div class="score-side score-side-right">
+          <span class="score-label">COMPUTER</span>
+          <span class="score-value" id="computer-score">0</span>
+        </div>
+      </section>
+
+      <section class="play-area" aria-label="Game">
+        <div class="camera-panel">
+          <div class="panel-heading">
+            <span class="panel-title"><span class="camera-icon" aria-hidden="true">◉</span> YOUR CAMERA</span>
+            <span class="camera-status" id="camera-status"><span class="status-dot"></span> CAMERA OFF</span>
+          </div>
+          <div class="video-frame" id="video-frame">
+            <video id="camera" autoplay playsinline muted></video>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="placeholder-icon" aria-hidden="true">✋</span>
+              <span class="placeholder-title">Ready when you are</span>
+              <span class="placeholder-copy">Turn on your camera to detect your hand</span>
+            </div>
+            <div class="gesture-chip" id="gesture-chip" hidden>
+              <span class="gesture-chip-dot"></span>
+              <span id="gesture-label">Hand detected</span>
+            </div>
+          </div>
+          <div class="camera-controls">
+            <p class="camera-hint" id="camera-hint">Your video stays on this device.</p>
+            <button class="button button-secondary" id="camera-button" type="button">Enable camera</button>
+          </div>
+        </div>
+
+        <div class="game-panel">
+          <div class="panel-heading">
+            <span class="panel-title">MAKE YOUR MOVE</span>
+            <span class="round-count" id="round-count">ROUND 01</span>
+          </div>
+          <div class="moves" aria-label="Possible hand gestures">
+            <div class="move-card" id="rock-card">
+              <span class="move-emoji" aria-hidden="true">✊</span>
+              <span class="move-name">ROCK</span>
+              <span class="move-description">Close your fist</span>
+            </div>
+            <div class="move-card" id="paper-card">
+              <span class="move-emoji" aria-hidden="true">✋</span>
+              <span class="move-name">PAPER</span>
+              <span class="move-description">Open your hand</span>
+            </div>
+            <div class="move-card" id="scissors-card">
+              <span class="move-emoji" aria-hidden="true">✌️</span>
+              <span class="move-name">SCISSORS</span>
+              <span class="move-description">Raise two fingers</span>
+            </div>
+          </div>
+          <div class="round-result" id="round-result" aria-live="polite">
+            <span class="result-icon" aria-hidden="true">✦</span>
+            <div>
+              <p class="result-title" id="result-title">Your move is up</p>
+              <p class="result-copy" id="result-copy">Enable your camera, then show a gesture to play.</p>
+            </div>
+          </div>
+          <button class="button button-primary" id="play-button" type="button" disabled>
+            <span id="play-button-label">Waiting for camera</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">⌑</span> Camera access is only used to read your hand gesture.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>NO CONTROLLER NEEDED. JUST YOUR HAND.</span>
+        <button class="reset-button" id="reset-button" type="button">RESET SCORE <span aria-hidden="true">↻</span></button>
+      </footer>
+    </main>
+  </body>
+</html>
